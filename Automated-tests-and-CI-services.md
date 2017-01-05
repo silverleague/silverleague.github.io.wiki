@@ -8,6 +8,10 @@ While the SilverStripe framework currently supports PHP 5.5, and in turn PHPUnit
 
 **Note:** Installing PHPUnit ^5.7 will not work as a local composer dependency due to other module restrictions requiring 4.8, however you can install it globally to run your tests.
 
+### Code coverage
+
+All SilverLeague modules must maintain at least 60% code coverage, with a preference on being at least 80%.
+
 ### Behat
 
 Where possible, functional testing with Behat is encouraged.
