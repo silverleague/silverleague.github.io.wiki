@@ -40,7 +40,7 @@ We'd love you to contribute! We do have a couple of processes to follow though d
 **Development and active support phase:** Ideas, proposals and contributions are readily accepted in the form of issues or pull requests on the appropriate SilverLeague repository.
 ```
 
-## `.travis.yml`
+## .travis.yml
 
 ```yaml
 # See https://github.com/silverstripe/silverstripe-travis-support for setup details
@@ -70,7 +70,7 @@ script:
   - php ../vendor/bin/phpunit [modulename]/tests
 ```
 
-## `.scrutinizer.yml`
+## .scrutinizer.yml
 
 ```yaml
 filter:
@@ -96,7 +96,7 @@ build:
           format: 'clover'
 ```
 
-## `README.md`
+## README.md
 
 ```markdown
 # silverleague/silverstripe-[modulename]
@@ -130,7 +130,7 @@ Ensure you tell us which version of this module you are using, as well as which 
 Please see [the contributing guide](CONTRIBUTING.md) for more information.
 ```
 
-## `phpunit.xml`
+## phpunit.xml
 
 ```xml
 <phpunit
