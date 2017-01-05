@@ -43,6 +43,8 @@ We'd love you to contribute! We do have a couple of processes to follow though d
 ## `.travis.yml`
 
 ```yaml
+# See https://github.com/silverstripe/silverstripe-travis-support for setup details
+
 language: php
 
 php:
@@ -50,13 +52,22 @@ php:
   - 7.0
   - 7.1
 
-before_install:
-  - travis_retry composer self-update
-  - travis_retry composer require silverstripe/framework ^4.0@dev
-  - travis_retry composer require phpunit/phpunit ^5.7
+env:
+  - DB=MYSQL CORE_RELEASE=4
+  - DB=PGSQL CORE_RELEASE=4
+
+before_script:
+  - composer self-update || true
+  - git clone git://github.com/silverstripe/silverstripe-travis-support.git ~/travis-support
+  - php ~/travis-support/travis_setup.php --source `pwd` --target ~/builds/ss
+  - cd ~/builds/ss
+  - composer install
+  # Install PHPUnit manually, since it cannot be a composer requirement at this point due to
+  # the framework supporting PHP 5.5
+  - cd ~/builds && composer require phpunit/phpunit ^5.7 && cd ss
 
 script:
-  - php vendor/bin/phpunit
+  - php ../vendor/bin/phpunit [modulename]/tests
 ```
 
 ## `.scrutinizer.yml`
@@ -117,4 +128,27 @@ Ensure you tell us which version of this module you are using, as well as which 
 ## Contributing
 
 Please see [the contributing guide](CONTRIBUTING.md) for more information.
+```
+
+## `phpunit.xml`
+
+```xml
+<phpunit
+    bootstrap="tests/bootstrap.php" <!-- if required -->
+    colors="true"
+    convertErrorsToExceptions="true"
+    convertNoticesToExceptions="true"
+    convertWarningsToExceptions="true">
+    <testsuites>
+        <testsuite name="silverleague-[modulename]">
+            <directory>./tests</directory>
+        </testsuite>
+    </testsuites>
+    <filter>
+        <whitelist addUncoveredFilesFromWhitelist="true">
+            <directory suffix=".php">./src</directory>
+            <exclude />
+        </whitelist>
+    </filter>
+</phpunit>
 ```
