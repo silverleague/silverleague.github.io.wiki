@@ -67,7 +67,13 @@ before_script:
   - cd ~/builds && composer require phpunit/phpunit ^5.7 && cd ss
 
 script:
-  - php ../vendor/bin/phpunit [modulename]/tests
+  - php ../vendor/bin/phpunit --coverage-clover=coverage.xml [modulename]/tests
+
+# Share coverage results with codecov.io
+after_success:
+  - mv coverage.xml ~/build/$TRAVIS_REPO_SLUG
+  - cd ~/build/$TRAVIS_REPO_SLUG
+  - bash <(curl -s https://codecov.io/bash)
 ```
 
 ## .scrutinizer.yml
@@ -78,22 +84,6 @@ filter:
 
 checks:
   php: true
-
-build:
-  environment:
-    php: '7.1.0'
-  dependencies:
-    override:
-      - composer install -n
-      - composer require silverstripe/framework ^4.0@dev
-      - composer require phpunit/phpunit ^5.7
-  tests:
-    override:
-      -
-        command: 'php vendor/bin/phpunit --coverage-clover=coverage.xml'
-        coverage:
-          file: 'coverage.xml'
-          format: 'clover'
 ```
 
 ## README.md
