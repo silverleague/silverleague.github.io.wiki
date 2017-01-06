@@ -28,10 +28,20 @@ Modules will use Travis CI for running automated test suites. It will run on a m
 * SilverStripe framework: 4.0@dev
 * Database drivers: MySQL (default), PostgreSQL
 
-Again, we encourage the use of PHPUnit ^5.7 and a minimum of PHP 5.6.
+Again, we encourage the use of PHPUnit ^5.7 and a minimum of PHP 5.6. They should run with code coverage enabled.
 
 All modules will display a "build" badge in its readme.
 
+Travis configuration should include the `after_success` command to send coverage information to Codecov.io after a successful build.
+
 ### Scrutinizer CI
 
-Modules will use Scrutinizer CI for running static code analysis and code coverage tests. A "code quality" and "coverage" badge will be present in the readme for each of our modules.
+Modules will use Scrutinizer CI for running static code analysis. A "code quality" and "coverage" badge will be present in the readme for each of our modules.
+
+### Codecov.io
+
+Modules will use [Codecov.io](https://codecov.io) for code coverage reporting. The actual coverage reports will be generated in Travis CI builds, and sent to Codecov.io.
+
+---
+
+For more information on continuous integration system implementations please see the templates page.
