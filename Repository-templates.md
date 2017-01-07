@@ -74,11 +74,23 @@ after_success:
 ## .scrutinizer.yml
 
 ```yaml
+inherit: true
+
 filter:
   paths: [src/*, tests/*]
 
 checks:
-  php: true
+  php:
+    code_rating: true
+    duplication: true
+
+build:
+  dependencies:
+    override:
+      - true
+  tests:
+    override:
+      - phpcs-run # Note: ensure you add a phpcs.xml.dist, or the Scrutinizer builds will fail here
 ```
 
 ## README.md
@@ -115,7 +127,7 @@ Ensure you tell us which version of this module you are using, as well as which 
 Please see [the contributing guide](CONTRIBUTING.md) for more information.
 ```
 
-## phpunit.xml
+## phpunit.xml.dist
 
 ```xml
 <phpunit
@@ -136,4 +148,15 @@ Please see [the contributing guide](CONTRIBUTING.md) for more information.
         </whitelist>
     </filter>
 </phpunit>
+```
+
+## phpcs.xml.dist
+
+```xml
+<?xml version="1.0"?>
+<ruleset>
+    <file>./src</file>
+    <file>./tests</file>
+    <rule ref="PSR2" />
+</ruleset>
 ```
