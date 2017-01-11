@@ -12,7 +12,7 @@ While the SilverStripe framework currently supports PHP 5.5, and in turn PHPUnit
 
 All SilverLeague modules must maintain at least 60% code coverage to be brought into development, with a minimum of 80% for active support.
 
-## Helpful Robot
+### Helpful Robot
 
 SilverLeague modules will have a [Helpful Robot](https://www.silverstripe.org/blog/a-message-from-helpful-robot/) score of 50% or greater to be brought into development, and a score of 90% or greater to be considered for active support. Each module Readme will have the appropriate Helpful Robot badge included.
 
