@@ -102,6 +102,8 @@ build:
 
 A description of the module.
 
+*Add screenshot of module in action here.*
+
 ## Requirements
 
 * PHP 5.6+
@@ -122,9 +124,19 @@ If you encounter a problem with our module then please let us know by raising an
 
 Ensure you tell us which version of this module you are using, as well as which versions of PHP and SilverStripe framework you are using. If you aren't sure, you can find out by running the following commands from your command line: `php -v`, `composer show silverleague/[modulename]` and `composer show silverstripe/framework`.
 
+| Role          | Name                                          |
+| ------------- | --------------------------------------------- |
+| Maintainer    | [github-user](https://github.com/github-user) |
+| Co-maintainer | [github-user](https://github.com/github-user) |
+| Advocate      | [github-user](https://github.com/github-user) |
+
 ## Contributing
 
 Please see [the contributing guide](CONTRIBUTING.md) for more information.
+
+## License
+
+This module is licensed under the [MIT license](LICENSE.md).
 ```
 
 ## phpunit.xml.dist
