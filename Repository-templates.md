@@ -46,29 +46,36 @@ We'd love you to contribute! We do have a couple of processes to follow though d
 language: php
 
 php:
+  - 5.5
   - 5.6
   - 7.0
   - 7.1
 
 env:
   - DB=MYSQL CORE_RELEASE=4
-  - DB=PGSQL CORE_RELEASE=4
+
+matrix:
+  include:
+    - php: 7.1
+      env: DB=MYSQL CORE_RELEASE=4 COVERAGE="--coverage-clover=coverage.xml"
+    - php: 7.1
+      env: DB=PGSQL CORE_RELEASE=4
 
 before_script:
-  - composer self-update || true
-  - composer install
-  - "if [ \"$DB\" = \"PGSQL\" ]; then composer require silverstripe/postgresql:2.0.x-dev --prefer-dist; fi"
-  - curl https://phar.phpunit.de/phpunit-5.7.5.phar > ./phpunit
-  - chmod +x ./phpunit
+  - git clone git://github.com/silverstripe/silverstripe-travis-support.git ~/travis-support
+  - php ~/travis-support/travis_setup.php --source `pwd` --target ~/builds/ss
+  - cd ~/builds/ss
 
 script:
-  - ./phpunit --coverage-clover=coverage.xml
+  - vendor/bin/phpunit "$COVERAGE" [modulename]/tests
 
 # Share coverage results with codecov.io
 after_success:
-  - mv coverage.xml ~/build/$TRAVIS_REPO_SLUG
-  - cd ~/build/$TRAVIS_REPO_SLUG
-  - bash <(curl -s https://codecov.io/bash)
+  - >
+    test "$COVERAGE" != ""
+    && mv coverage.xml ~/build/$TRAVIS_REPO_SLUG
+    && cd ~/build/$TRAVIS_REPO_SLUG
+    && bash <(curl -s https://codecov.io/bash)
 ```
 
 ## .scrutinizer.yml
@@ -106,7 +113,7 @@ A description of the module.
 
 ## Requirements
 
-* PHP 5.6+
+* PHP 5.5+
 * SilverStripe ^4.0
 * Composer
 
