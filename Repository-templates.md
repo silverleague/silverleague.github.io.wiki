@@ -46,7 +46,6 @@ We'd love you to contribute! We do have a couple of processes to follow though d
 language: php
 
 php:
-  - 5.5
   - 5.6
   - 7.0
   - 7.1
@@ -113,7 +112,7 @@ A description of the module.
 
 ## Requirements
 
-* PHP 5.5+
+* PHP 5.6+
 * SilverStripe ^4.0
 * Composer
 
@@ -148,26 +147,7 @@ This module is licensed under the [MIT license](LICENSE.md).
 
 ## phpunit.xml.dist
 
-```xml
-<phpunit
-    bootstrap="tests/bootstrap.php" <!-- if required -->
-    colors="true"
-    convertErrorsToExceptions="true"
-    convertNoticesToExceptions="true"
-    convertWarningsToExceptions="true">
-    <testsuites>
-        <testsuite name="silverleague-[modulename]">
-            <directory>./tests</directory>
-        </testsuite>
-    </testsuites>
-    <filter>
-        <whitelist addUncoveredFilesFromWhitelist="true">
-            <directory suffix=".php">./src</directory>
-            <exclude />
-        </whitelist>
-    </filter>
-</phpunit>
-```
+If using, should be based on that from the silverstripe/installer repository. Otherwise rely on its default phpunit.xml.dist file to provide test bootstrapping for TravisCI etc.
 
 ## phpcs.xml.dist
 
