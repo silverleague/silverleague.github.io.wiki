@@ -4,9 +4,9 @@ All SilverLeague modules must have a comprehensive suite of automated tests, inc
 
 ### PHP and PHPUnit
 
-We encourage developers to follow the PHP versions that the SilverStripe Framework supports. This is currently PHP 5.5 or above.
+We (and SilverStripe) encourage developers to follow the PHP versions that the SilverStripe Framework supports. This is currently PHP 5.6 or above.
 
-You should use the PHPUnit version that is capable of supporting that version, which is currently PHPUnit 4.8.
+You should use the PHPUnit version that is capable of supporting that version, which is currently PHPUnit 5.7.
 
 ### Code coverage
 
@@ -24,7 +24,7 @@ SilverLeague modules will all be configured to use a variety of continuous integ
 
 Modules will use Travis CI for running automated test suites. It will run on a matrix of the following:
 
-* PHP: 5.5, 5.6, 7.0, 7.1
+* PHP: 5.6, 7.0, 7.1
 * SilverStripe framework: 4.0@dev
 * Database drivers: MySQL (default), PostgreSQL
 
