@@ -45,36 +45,39 @@ We'd love you to contribute! We do have a couple of processes to follow though d
 ```yaml
 language: php
 
-php:
-  - 5.6
-  - 7.0
-  - 7.1
-
 env:
-  - DB=MYSQL CORE_RELEASE=4
+  global:
+    - COMPOSER_ROOT_VERSION="1.1.x-dev"
 
 matrix:
   include:
+    - php: 5.6
+      env: DB=MYSQL RECIPE_VERSION=1.0.x-dev PHPCS_TEST=1 PHPUNIT_TEST=1
+    - php: 7.0
+      env: DB=MYSQL RECIPE_VERSION=1.1.x-dev PHPUNIT_COVERAGE_TEST=1
     - php: 7.1
-      env: DB=MYSQL CORE_RELEASE=4 COVERAGE="--coverage-clover=coverage.xml"
-    - php: 7.1
-      env: DB=PGSQL CORE_RELEASE=4
+      env: DB=PGSQL RECIPE_VERSION=4.2.x-dev PHPUNIT_TEST=1
+    - php: 7.2
+      env: DB=MYSQL RECIPE_VERSION=4.3.x-dev PHPUNIT_TEST=1
+    - php: 7.3
+      env: DB=MYSQL RECIPE_VERSION=1.x-dev PHPUNIT_TEST=1
 
 before_script:
-  - git clone git://github.com/silverstripe/silverstripe-travis-support.git ~/travis-support
-  - php ~/travis-support/travis_setup.php --source `pwd` --target ~/builds/ss
-  - cd ~/builds/ss
+  - phpenv rehash
+  - phpenv config-rm xdebug.ini || true
+
+  - composer validate
+  - composer require --prefer-dist --no-update silverstripe/recipe-core:$RECIPE_VERSION
+  - if [[ $DB == PGSQL ]]; then composer require --prefer-dist --no-update silverstripe/postgresql:2.1.x-dev; fi
+  - composer update
 
 script:
-  - vendor/bin/phpunit "$COVERAGE" [modulename]/tests
+  - if [[ $PHPUNIT_TEST ]]; then vendor/bin/phpunit; fi
+  - if [[ $PHPUNIT_COVERAGE_TEST ]]; then phpdbg -qrr vendor/bin/phpunit --coverage-clover=coverage.xml; fi
+  - if [[ $PHPCS_TEST ]]; then vendor/bin/phpcs src/ tests/ *.php; fi
 
-# Share coverage results with codecov.io
 after_success:
-  - >
-    test "$COVERAGE" != ""
-    && mv coverage.xml ~/build/$TRAVIS_REPO_SLUG
-    && cd ~/build/$TRAVIS_REPO_SLUG
-    && bash <(curl -s https://codecov.io/bash)
+  - if [[ $PHPUNIT_COVERAGE_TEST ]]; then bash <(curl -s https://codecov.io/bash) -f coverage.xml; fi
 ```
 
 ## .scrutinizer.yml
@@ -82,21 +85,19 @@ after_success:
 ```yaml
 inherit: true
 
-filter:
-  paths: [src/*, tests/*]
+build:
+  nodes:
+    analysis:
+      tests:
+        override: [php-scrutinizer-run]
 
 checks:
   php:
     code_rating: true
     duplication: true
 
-build:
-  dependencies:
-    override:
-      - true
-  tests:
-    override:
-      - phpcs-run # Note: ensure you add a phpcs.xml.dist, or the Scrutinizer builds will fail here
+filter:
+  paths: [src/*, tests/*]
 ```
 
 ## README.md
