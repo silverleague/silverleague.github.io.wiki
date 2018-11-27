@@ -24,17 +24,17 @@ SilverLeague modules will all be configured to use a variety of continuous integ
 
 Modules will use Travis CI for running automated test suites. It will run on a matrix of the following:
 
-* PHP: 5.6, 7.0, 7.1
-* SilverStripe framework: 4.0@dev
+* PHP: 5.6, 7.0, 7.1, 7.2, 7.3
+* SilverStripe recipe-core or recipe-cms: 1.0.x-dev, 1.1.x-dev, 4.2.x-dev, 4.3.x-dev, 4.x-dev
 * Database drivers: MySQL (default), PostgreSQL
 
 All modules will display a "build" badge in its readme.
 
 Travis configuration should include the `after_success` command to send coverage information to Codecov.io after a successful build.
 
-### Helpful Robot
+### Automated module score
 
-SilverLeague modules will have a [Helpful Robot](https://www.silverstripe.org/blog/a-message-from-helpful-robot/) score of 50% or greater to be brought into development, and a score of 90% or greater to be considered for active support. Each module Readme will have the appropriate Helpful Robot badge included.
+SilverLeague modules will have an [automated module score](https://addons.silverstripe.org/add-ons/silverleague/logviewer) (example) score of 50% or greater to be brought into development, and a score of 90% or greater to be considered for active support.
 
 ### Scrutinizer CI
 
